@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sironi Restaurant | Ordering</title>
+<link href="index.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body data-app="customer">
+
+<nav>
+  <div class="logo" onclick="go('home')">
+    <div class="logo-mark">🍽</div>
+    <span class="logo-name">Sironi<span> Restaurant</span></span>
+  </div>
+  <button class="nl on" id="nl-home" onclick="go('home')">Home</button>
+  <button class="nl" id="nl-menu" onclick="go('menu')">Menu</button>
+  <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cbadge" id="cbadge">0</span></button>
+</nav>
+
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="dh">
+    <div><h2>Your Order</h2><p id="dsub">No items yet</p></div>
+    <button class="dc" onclick="closeCart()">✕</button>
+  </div>
+  <div class="d-items" id="d-items"></div>
+  <div id="d-foot" style="display:none">
+    <div class="d-foot">
+      <div class="d-sum">
+        <div class="dr"><span>Subtotal</span><span id="d-sub">KSh 0</span></div>
+        <div class="dr"><span>Service fee</span><span>KSh 20</span></div>
+        <div class="dr tot"><span>Total</span><span id="d-tot">KSh 20</span></div>
+      </div>
+      <button class="btn-co" onclick="doCheckout()">Proceed to Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<div class="page on" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div><div class="hero-dots"></div>
+    <div class="hero-inner">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">Open · Mon-Sat 7am - 9pm</div>
+          <h1>Great Food,<br><em>Zero Wait.</em></h1>
+          <p class="hero-sub">Order your favorite Kenyan meals from Sironi Restaurant online. Track progress and collect your meal when ready.</p>
+          <div class="hero-acts">
+            <button class="btn-white" onclick="go('menu')">Order Now →</button>
+          </div>
+        </div>
+        <div class="hero-feat">
+          <div class="feat-card">
+            <div class="feat-img">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Fried Chicken"
+                   onerror="this.style.display='none'">
+            </div>
+            <div class="feat-body">
+              <h3>Fried Chicken</h3>
+              <p>Crispy golden chicken - Sironi's signature dish.</p>
+              <div class="feat-foot">
+                <span class="feat-price">KSh 180</span>
+                <button class="feat-add" onclick="quickAddByName('Fried Chicken')">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hs-item"><span class="hs-num" id="home-count">20+</span><span class="hs-lbl">Items on menu</span></div>
+        <div class="hs-item"><span class="hs-num">~15 min</span><span class="hs-lbl">Average prep time</span></div>
+        <div class="hs-item"><span class="hs-num">Live status</span><span class="hs-lbl">Track your order</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-wrap">
+    <h2>How it Works</h2>
+    <p>Three simple steps to your meal</p>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-icon">📋</div><h3>Browse the Menu</h3><p>Explore all available meals, snacks and drinks from your phone or computer.</p></div>
+      <div class="how-card"><div class="how-icon">🛒</div><h3>Place Your Order</h3><p>Select your items, enter your details, and confirm your order online.</p></div>
+      <div class="how-card"><div class="how-icon">🔔</div><h3>Track Progress</h3><p>Use your order number to see status updates from pending to ready for pickup.</p></div>
+    </div>
+  </div>
+
+  <div class="track-wrap">
+    <div class="track-card">
+      <h3>Track Your Order</h3>
+      <p>Enter your order number to view real-time progress updates.</p>
+      <div class="track-input-row">
+        <input id="track-id" type="text" placeholder="e.g. #SR-101">
+        <button onclick="trackOrder()">Track</button>
+      </div>
+      <div class="track-state" id="track-state" style="display:none;">
+        <div class="track-head">
+          <span id="track-number">#SR-000</span>
+          <span class="track-badge" id="track-badge">pending</span>
+        </div>
+        <div class="track-line">
+          <span id="step-pending" class="step on">Pending</span>
+          <span id="step-preparing" class="step">Preparing</span>
+          <span id="step-ready" class="step">Ready</span>
+          <span id="step-completed" class="step">Completed</span>
+        </div>
+        <p class="track-meta" id="track-meta">Last update: now</p>
+      </div>
+      <p class="track-empty" id="track-empty"></p>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-menu">
+  <div class="menu-wrap">
+    <div class="page-hd"><h2>Our Menu</h2><p>Fresh meals prepared daily</p></div>
+    <div class="menu-search-wrap">
+      <input id="menu-search" type="text" placeholder="Search menu items..." list="menu-suggestions" oninput="onMenuSearchInput(this.value)">
+      <datalist id="menu-suggestions"></datalist>
+      <p id="menu-search-note"></p>
+    </div>
+    <div class="cat-pills" id="cat-pills"></div>
+    <div class="food-grid" id="food-grid"></div>
+  </div>
+</div>
+
+<div class="page" id="page-checkout">
+  <div class="co-wrap">
+    <div>
+      <div class="form-card">
+        <h2>Your Details</h2>
+        <p>Fill in your information to place your order</p>
+        <div class="f2">
+          <div class="fg"><label>First Name *</label><input id="fn" type="text" placeholder="e.g. John"></div>
+          <div class="fg"><label>Last Name *</label><input id="ln" type="text" placeholder="e.g. Kamau"></div>
+        </div>
+        <div class="fg"><label>Phone Number *</label><input id="ph" type="tel" placeholder="e.g. 0712 345 678"></div>
+        <div class="fg"><label>Student / Staff ID <span style="color:var(--ink-3);font-weight:400">(optional)</span></label><input id="sid" type="text" placeholder="e.g. CS/001/2024"></div>
+        <div class="fg"><label>Special Instructions <span style="color:var(--ink-3);font-weight:400">(optional)</span></label><textarea id="notes" placeholder="Allergies, extra spice, no onions..."></textarea></div>
+        <div class="pickup-note">📍 <strong>Pickup only</strong> - Show your order number at the Sironi counter. Pay on collection.</div>
+      </div>
+    </div>
+    <div>
+      <div class="o-side">
+        <h3>Order Summary</h3>
+        <div id="co-items"></div>
+        <div class="s-tots">
+          <div class="str"><span>Subtotal</span><span id="co-sub"></span></div>
+          <div class="str"><span>Service fee</span><span>KSh 20</span></div>
+          <div class="str grand"><span>Total</span><span id="co-tot"></span></div>
+        </div>
+        <button class="btn-place" onclick="placeOrder()">✓ Place Order</button>
+        <button class="btn-bk" onclick="go('menu')">← Back to Menu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-confirm">
+  <div class="conf-wrap">
+    <div class="conf-box">
+      <div class="conf-icon">✓</div>
+      <h2>Order Placed!</h2>
+      <p>Your order has been received and is now being prepared.</p>
+      <div class="ord-pill">
+        <span>Your Order Number</span>
+        <span id="conf-num">#SR-101</span>
+      </div>
+      <div class="eta-chip">⏱ Ready in approximately 15 minutes</div>
+      <p style="font-size:0.82rem;color:var(--ink-3);margin-top:0.5rem;">Track this order from the home page anytime.</p>
+      <div class="conf-acts">
+        <button class="btn-red" onclick="go('menu')">Order More Items</button>
+        <button class="btn-mut" onclick="go('home')">Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

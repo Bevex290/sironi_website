@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sironi Restaurant | Staff Site</title>
+<link href="index.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body data-app="staff">
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">🍽</div>
+    <span class="logo-name">Sironi<span> Staff</span></span>
+  </div>
+  <a class="nl-link" href="index.html">Ordering Site</a>
+</nav>
+
+<div class="page on" id="page-staff">
+  <div class="staff-wrap">
+    <div class="staff-top">
+      <div><h2>Order Management</h2><p id="sclock">-</p></div>
+      <div class="staff-acts">
+        <button class="icon-btn" onclick="renderStaff()" title="Refresh">↻</button>
+        <button class="btn-sm-danger" onclick="clearCompletedOrders()">Clear Completed</button>
+      </div>
+    </div>
+
+    <div class="s-stats">
+      <div class="ss s-pend"><div class="ss-lbl">Pending</div><div class="ss-val" id="st-p">0</div></div>
+      <div class="ss s-prep"><div class="ss-lbl">Preparing</div><div class="ss-val" id="st-pr">0</div></div>
+      <div class="ss s-rdy"><div class="ss-lbl">Ready</div><div class="ss-val" id="st-r">0</div></div>
+      <div class="ss s-all"><div class="ss-lbl">Total Today</div><div class="ss-val" id="st-a">0</div></div>
+    </div>
+
+    <div class="kanban">
+      <div class="kb-col">
+        <div class="kb-hd"><div class="kb-title"><span class="kd kd-pend"></span> Pending</div><span class="kc" id="kc-p">0</span></div>
+        <div id="k-pend"></div>
+      </div>
+      <div class="kb-col">
+        <div class="kb-hd"><div class="kb-title"><span class="kd kd-prep"></span> Preparing</div><span class="kc" id="kc-pr">0</span></div>
+        <div id="k-prep"></div>
+      </div>
+      <div class="kb-col">
+        <div class="kb-hd"><div class="kb-title"><span class="kd kd-rdy"></span> Ready for Pickup</div><span class="kc" id="kc-r">0</span></div>
+        <div id="k-rdy"></div>
+      </div>
+    </div>
+
+    <div class="comp-sec" id="comp-sec" style="display:none">
+      <h3>Completed</h3>
+      <div class="comp-grid" id="k-done"></div>
+    </div>
+
+    <div class="menu-admin">
+      <div class="menu-admin-head">
+        <h3>Menu Manager</h3>
+        <p>Add, edit, delete and search menu items</p>
+      </div>
+      <div class="menu-form-grid">
+        <div class="fg"><label>Food Name *</label><input type="text" id="mf-name" placeholder="e.g. Chicken Biryani"></div>
+        <div class="fg"><label>Price (KSh) *</label><input type="number" id="mf-price" min="1" placeholder="e.g. 250"></div>
+        <div class="fg"><label>Category *</label>
+          <select id="mf-category" onchange="toggleCustomCategory(this.value)">
+            <option value="">Select category</option>
+            <option value="meals">Meals</option>
+            <option value="snacks">Snacks</option>
+            <option value="drinks">Drinks</option>
+            <option value="desserts">Desserts</option>
+            <option value="sides">Sides</option>
+            <option value="specials">Specials</option>
+            <option value="other">Other (custom)</option>
+          </select>
+        </div>
+        <div class="fg" id="mf-custom-wrap" style="display:none;"><label>Custom Category *</label><input type="text" id="mf-custom" placeholder="e.g. Breakfast"></div>
+        <div class="fg">
+          <label>Pick Image</label>
+          <input type="file" id="mf-file" accept="image/*" onchange="handleMenuImagePick(event)">
+        </div>
+      </div>
+      <div class="menu-img-preview" id="menu-img-preview" style="display:none;">
+        <img id="menu-img-preview-img" alt="Selected food image preview">
+        <button type="button" class="btn-sm-danger" onclick="clearPickedImage()">Remove picked image</button>
+      </div>
+      <div class="fg"><label>Description</label><textarea id="mf-desc" placeholder="Short description..."></textarea></div>
+      <div class="menu-form-actions">
+        <button class="btn-place" id="menu-submit-btn" onclick="addMenuItem()">Add Food To Menu</button>
+        <button type="button" class="btn-bk" id="menu-cancel-btn" style="display:none;" onclick="resetMenuForm()">Cancel Edit</button>
+      </div>
+
+      <div class="menu-list-wrap">
+        <h4>Current Menu Items</h4>
+        <div class="menu-filter-tabs">
+          <button class="mft on" id="mft-all" onclick="onStaffAvailabilityFilter('all')">All</button>
+          <button class="mft" id="mft-available" onclick="onStaffAvailabilityFilter('available')">Available</button>
+          <button class="mft" id="mft-soldout" onclick="onStaffAvailabilityFilter('soldout')">Sold Out</button>
+        </div>
+        <div class="fg menu-manage-search"><input type="text" id="staff-menu-search" placeholder="Search existing menu..." oninput="onStaffMenuSearchInput(this.value)"></div>
+        <div id="staff-menu-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
